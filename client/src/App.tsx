@@ -94,8 +94,8 @@ function App() {
   return (
     <div className="h-screen flex flex-col">
       {/* Header */}
-      <header className="px-4 py-3 flex items-center justify-between shrink-0 border-b border-border bg-card">
-        <div className="flex items-center gap-3">
+      <header className="px-5 py-4 flex items-center justify-between shrink-0 border-b border-border bg-card">
+        <div className="flex items-center gap-4">
           <Button
             onClick={() => {
               setSidebarCollapsed(!sidebarCollapsed);
@@ -103,21 +103,20 @@ function App() {
             }}
             variant="outline"
             size="icon"
-            className="h-9 w-9"
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
-            {sidebarCollapsed ? <PanelLeft size={18} /> : <PanelLeftClose size={18} />}
+            {sidebarCollapsed ? <PanelLeft size={20} /> : <PanelLeftClose size={20} />}
           </Button>
-          <div className="flex items-center gap-2">
-            <div className="bg-primary rounded-lg p-1.5 flex">
-              <Sparkles size={18} className="text-primary-foreground" />
+          <div className="flex items-center gap-3">
+            <div className="bg-primary rounded-lg p-2 flex">
+              <Sparkles size={20} className="text-primary-foreground" />
             </div>
-            <h1 className="text-lg font-semibold text-foreground">
+            <h1 className="text-xl font-semibold text-foreground">
               MapFinder
             </h1>
           </div>
         </div>
-        <div className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full border border-border">
+        <div className="text-sm text-muted-foreground bg-secondary px-3 py-1.5 rounded-full border border-border">
           v1.0.0
         </div>
       </header>
@@ -127,7 +126,7 @@ function App() {
         {/* Sidebar - fixed width based on collapsed state */}
         <div className={cn(
           "h-full flex flex-col border-r border-border shrink-0 transition-all duration-200 bg-card/50 overflow-hidden",
-          sidebarCollapsed ? "w-16" : "w-60"
+          sidebarCollapsed ? "w-[72px]" : "w-64"
         )}>
           <HistorySidebar
             sessions={sessions}
