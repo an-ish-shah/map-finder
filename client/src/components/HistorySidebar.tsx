@@ -1,5 +1,8 @@
 import type { ChatSession } from '../types';
 import { MessageSquare, Trash2, Plus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { cn } from '@/lib/utils';
 
 interface HistorySidebarProps {
     sessions: ChatSession[];
@@ -13,113 +16,57 @@ interface HistorySidebarProps {
 const HistorySidebar = ({ sessions, currentSessionId, onSelectSession, onNewChat, onDeleteSession, collapsed = false }: HistorySidebarProps) => {
     if (collapsed) {
         return (
-            <div style={{
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-                alignItems: 'center',
-                padding: '0.75rem 0'
-            }}>
+            <div className="flex flex-col h-full items-center py-3">
                 {/* New Chat Button - Icon only */}
-                <button
-                    className="btn-primary"
-                    title="New Chat"
-                    style={{
-                        width: 40,
-                        height: 40,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        padding: 0,
-                        borderRadius: '0.75rem',
-                        marginBottom: '1rem'
-                    }}
+                <Button
                     onClick={onNewChat}
+                    size="icon"
+                    className="w-10 h-10 mb-4"
+                    title="New Chat"
                 >
                     <Plus size={20} />
-                </button>
+                </Button>
 
                 {/* Session List - Icons only */}
-                <div style={{
-                    flex: 1,
-                    overflowY: 'auto',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: '0.5rem',
-                    width: '100%',
-                    padding: '0 0.5rem'
-                }}>
-                    {sessions.map((session) => (
-                        <div
-                            key={session.id}
-                            onClick={() => onSelectSession(session.id)}
-                            title={session.title}
-                            className="history-item"
-                            style={{
-                                width: 40,
-                                height: 40,
-                                borderRadius: '0.75rem',
-                                background: currentSessionId === session.id
-                                    ? 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))'
-                                    : 'var(--bg-secondary)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                cursor: 'pointer',
-                                flexShrink: 0,
-                                border: currentSessionId === session.id
-                                    ? '1px solid rgba(59, 130, 246, 0.3)'
-                                    : '1px solid var(--border)',
-                                boxShadow: currentSessionId === session.id
-                                    ? '0 2px 8px rgba(59, 130, 246, 0.3)'
-                                    : 'none'
-                            }}
-                        >
-                            <MessageSquare
-                                size={18}
-                                color={currentSessionId === session.id ? 'white' : 'var(--text-secondary)'}
-                            />
-                        </div>
-                    ))}
-                </div>
+                <ScrollArea className="flex-1 w-full px-2">
+                    <div className="flex flex-col items-center gap-2">
+                        {sessions.map((session) => (
+                            <Button
+                                key={session.id}
+                                onClick={() => onSelectSession(session.id)}
+                                title={session.title}
+                                variant={currentSessionId === session.id ? 'default' : 'secondary'}
+                                size="icon"
+                                className="w-10 h-10 shrink-0"
+                            >
+                                <MessageSquare size={18} />
+                            </Button>
+                        ))}
+                    </div>
+                </ScrollArea>
             </div>
         );
     }
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <div className="flex flex-col h-full">
             {/* New Chat Button */}
-            <div style={{ padding: '0.75rem' }}>
-                <button
-                    className="btn-primary"
-                    style={{
-                        width: '100%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '0.5rem',
-                        padding: '0.625rem 1rem'
-                    }}
+            <div className="p-3">
+                <Button
                     onClick={onNewChat}
+                    className="w-full gap-2"
                 >
-                    <Plus size={18} style={{ flexShrink: 0 }} />
-                    <span style={{ fontWeight: 500 }}>New Chat</span>
-                </button>
+                    <Plus size={18} className="shrink-0" />
+                    <span className="font-medium">New Chat</span>
+                </Button>
             </div>
 
             {/* Session List */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: '0 0.5rem 0.75rem' }}>
+            <ScrollArea className="flex-1 px-2 pb-3">
                 {sessions.length === 0 && (
-                    <div style={{
-                        padding: '2rem 0.5rem',
-                        textAlign: 'center',
-                        color: 'var(--text-secondary)',
-                        opacity: 0.6,
-                        fontSize: '0.8125rem'
-                    }}>
-                        <MessageSquare size={28} style={{ marginBottom: '0.5rem', opacity: 0.5 }} />
-                        <p style={{ margin: 0 }}>No chats yet</p>
+                    <div className="py-8 px-2 text-center text-muted-foreground opacity-60 text-sm">
+                        <MessageSquare size={28} className="mx-auto mb-2 opacity-50" />
+                        <p className="m-0">No chats yet</p>
                     </div>
                 )}
                 {sessions.map((session) => (
@@ -127,80 +74,43 @@ const HistorySidebar = ({ sessions, currentSessionId, onSelectSession, onNewChat
                         key={session.id}
                         onClick={() => onSelectSession(session.id)}
                         title={session.title}
-                        style={{
-                            padding: '0.5rem',
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.5rem',
-                            backgroundColor: currentSessionId === session.id
-                                ? 'rgba(59, 130, 246, 0.15)'
-                                : 'transparent',
-                            color: currentSessionId === session.id
-                                ? 'var(--text-primary)'
-                                : 'var(--text-secondary)',
-                            marginBottom: '0.25rem',
-                            borderRadius: '0.625rem',
-                            border: currentSessionId === session.id
-                                ? '1px solid rgba(59, 130, 246, 0.3)'
-                                : '1px solid transparent',
-                        }}
-                        className="history-item"
+                        className={cn(
+                            "group flex items-center gap-2 p-2 cursor-pointer rounded-lg mb-1 transition-all",
+                            currentSessionId === session.id
+                                ? "bg-primary/15 text-foreground border border-primary/30"
+                                : "text-muted-foreground hover:bg-accent hover:text-accent-foreground border border-transparent"
+                        )}
                     >
-                        <div style={{
-                            width: 28,
-                            height: 28,
-                            borderRadius: '0.375rem',
-                            background: currentSessionId === session.id
-                                ? 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))'
-                                : 'var(--bg-secondary)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            flexShrink: 0,
-                        }}>
+                        <div className={cn(
+                            "w-7 h-7 rounded-md flex items-center justify-center shrink-0",
+                            currentSessionId === session.id
+                                ? "bg-primary"
+                                : "bg-secondary"
+                        )}>
                             <MessageSquare
                                 size={14}
-                                color={currentSessionId === session.id ? 'white' : 'var(--text-secondary)'}
+                                className={currentSessionId === session.id ? "text-primary-foreground" : "text-muted-foreground"}
                             />
                         </div>
-                        <div style={{
-                            flex: 1,
-                            minWidth: 0,
-                            overflow: 'hidden'
-                        }}>
-                            <span style={{
-                                display: 'block',
-                                whiteSpace: 'nowrap',
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis',
-                                fontSize: '0.8125rem',
-                                fontWeight: currentSessionId === session.id ? 500 : 400
-                            }}>
+                        <div className="flex-1 min-w-0 overflow-hidden">
+                            <span className={cn(
+                                "block whitespace-nowrap overflow-hidden text-ellipsis text-sm",
+                                currentSessionId === session.id ? "font-medium" : ""
+                            )}>
                                 {session.title}
                             </span>
                         </div>
-                        <button
+                        <Button
                             onClick={(e) => { e.stopPropagation(); onDeleteSession(session.id); }}
-                            className="delete-btn"
-                            style={{
-                                background: 'none',
-                                border: 'none',
-                                color: 'var(--text-secondary)',
-                                cursor: 'pointer',
-                                padding: '0.25rem',
-                                borderRadius: '0.25rem',
-                                flexShrink: 0,
-                                opacity: 0,
-                                transition: 'all 0.2s ease',
-                                display: 'flex'
-                            }}
+                            variant="ghost"
+                            size="icon"
+                            className="h-6 w-6 opacity-0 group-hover:opacity-60 hover:opacity-100 hover:text-destructive shrink-0"
                         >
                             <Trash2 size={14} />
-                        </button>
+                        </Button>
                     </div>
                 ))}
-            </div>
+            </ScrollArea>
         </div>
     );
 };

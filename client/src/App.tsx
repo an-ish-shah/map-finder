@@ -6,6 +6,8 @@ import MapPanel from './components/MapPanel';
 import { getHistory, sendMessage, deleteSession } from './services/api';
 import type { ChatSession, LocationData } from './types';
 import { PanelLeftClose, PanelLeft, Sparkles } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 function App() {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
@@ -90,83 +92,42 @@ function App() {
   const messages = currentSession ? currentSession.messages : [];
 
   return (
-    <div style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="h-screen flex flex-col">
       {/* Header */}
-      <div className="glass-panel" style={{
-        padding: '0.875rem 1.25rem',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        zIndex: 10,
-        borderTop: 'none',
-        borderLeft: 'none',
-        borderRight: 'none'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <button
+      <div className="px-5 py-3.5 flex items-center justify-between z-10 border-b border-border bg-card/80 backdrop-blur-sm">
+        <div className="flex items-center gap-4">
+          <Button
             onClick={() => {
               setSidebarCollapsed(!sidebarCollapsed);
               setAutoCollapsed(false);
             }}
+            variant="outline"
+            size="icon"
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            style={{
-              background: 'var(--bg-secondary)',
-              border: '1px solid var(--border)',
-              borderRadius: '0.5rem',
-              padding: '0.5rem',
-              cursor: 'pointer',
-              color: 'var(--text-primary)',
-              display: 'flex',
-              transition: 'all 0.2s ease'
-            }}
           >
             {sidebarCollapsed ? <PanelLeft size={20} /> : <PanelLeftClose size={20} />}
-          </button>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-            <div style={{
-              background: 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))',
-              borderRadius: '0.5rem',
-              padding: '0.375rem',
-              display: 'flex',
-              boxShadow: '0 2px 8px rgba(59, 130, 246, 0.3)'
-            }}>
-              <Sparkles size={18} color="white" />
+          </Button>
+          <div className="flex items-center gap-2.5">
+            <div className="bg-primary rounded-lg p-1.5 flex shadow-lg">
+              <Sparkles size={18} className="text-primary-foreground" />
             </div>
-            <h1 style={{
-              margin: 0,
-              fontSize: '1.125rem',
-              fontWeight: 600,
-              background: 'linear-gradient(135deg, var(--text-primary), var(--text-secondary))',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text'
-            }}>MapFinder</h1>
+            <h1 className="m-0 text-lg font-semibold bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+              MapFinder
+            </h1>
           </div>
         </div>
-        <div style={{
-          fontSize: '0.75rem',
-          color: 'var(--text-secondary)',
-          background: 'var(--bg-secondary)',
-          padding: '0.25rem 0.625rem',
-          borderRadius: '1rem',
-          border: '1px solid var(--border)'
-        }}>
+        <div className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full border border-border">
           v1.0.0
         </div>
       </div>
 
       {/* Main Content */}
-      <Group orientation="horizontal" style={{ flex: 1 }}>
+      <Group orientation="horizontal" className="flex-1">
         {/* Sidebar - fixed width based on collapsed state */}
-        <div className="glass-panel" style={{
-          width: sidebarCollapsed ? '60px' : '240px',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          borderRight: '1px solid var(--border)',
-          flexShrink: 0,
-          transition: 'width 0.2s ease'
-        }}>
+        <div className={cn(
+          "h-full flex flex-col border-r border-border shrink-0 transition-all duration-200 bg-card/50",
+          sidebarCollapsed ? "w-[60px]" : "w-60"
+        )}>
           <HistorySidebar
             sessions={sessions}
             currentSessionId={currentSessionId}
@@ -185,9 +146,9 @@ function App() {
           />
         </Panel>
 
-        <Separator style={{ width: '4px', background: 'var(--border)', cursor: 'col-resize' }} />
+        <Separator className="w-1 bg-border cursor-col-resize hover:bg-primary transition-colors" />
 
-        <Panel defaultSize={30} minSize={20} className="glass-panel" style={{ borderLeft: '1px solid var(--border)', borderTop: 0, borderBottom: 0, borderRight: 0 }}>
+        <Panel defaultSize={30} minSize={20} className="border-l border-border bg-card/30">
           <MapPanel location={location as LocationData} />
         </Panel>
       </Group>

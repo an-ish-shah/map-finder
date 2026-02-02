@@ -1,6 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
 import type { RequestMessage } from '../types';
 import { Send, User, Bot } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 
 interface ChatInterfaceProps {
     messages: RequestMessage[];
@@ -29,119 +32,55 @@ const ChatInterface = ({ messages, onSendMessage, isLoading }: ChatInterfaceProp
     };
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'transparent' }}>
+        <div className="flex flex-col h-full bg-transparent">
             {/* Messages Area */}
-            <div style={{
-                flex: 1,
-                overflowY: 'auto',
-                padding: '1.5rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '1.25rem'
-            }}>
+            <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5">
                 {messages.length === 0 && (
-                    <div style={{
-                        flex: 1,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexDirection: 'column',
-                        gap: '1rem',
-                        opacity: 0.5
-                    }}>
-                        <Bot size={48} color="var(--text-secondary)" />
-                        <p style={{ color: 'var(--text-secondary)', margin: 0 }}>Start a conversation</p>
+                    <div className="flex-1 flex items-center justify-center flex-col gap-4 opacity-50">
+                        <Bot size={48} className="text-muted-foreground" />
+                        <p className="text-muted-foreground m-0">Start a conversation</p>
                     </div>
                 )}
                 {messages.map((msg, index) => (
                     <div
                         key={index}
-                        className="message-bubble"
-                        style={{
-                            display: 'flex',
-                            gap: '0.75rem',
-                            alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start',
-                            maxWidth: '75%',
-                            animationDelay: `${index * 0.05}s`,
-                        }}
+                        className={cn(
+                            "message-bubble flex gap-3 max-w-[75%]",
+                            msg.role === 'user' ? 'self-end' : 'self-start'
+                        )}
+                        style={{ animationDelay: `${index * 0.05}s` }}
                     >
                         {msg.role !== 'user' && (
-                            <div style={{
-                                width: 36,
-                                height: 36,
-                                borderRadius: '12px',
-                                background: 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                flexShrink: 0,
-                                boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
-                            }}>
-                                <Bot size={20} color="white" />
+                            <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shrink-0 shadow-lg">
+                                <Bot size={20} className="text-primary-foreground" />
                             </div>
                         )}
                         <div
-                            style={{
-                                padding: '0.875rem 1.125rem',
-                                borderRadius: msg.role === 'user' ? '1.25rem 1.25rem 0.25rem 1.25rem' : '1.25rem 1.25rem 1.25rem 0.25rem',
-                                background: msg.role === 'user'
-                                    ? 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))'
-                                    : 'var(--bg-secondary)',
-                                color: 'var(--text-primary)',
-                                lineHeight: '1.6',
-                                fontSize: '0.9375rem',
-                                boxShadow: msg.role === 'user'
-                                    ? '0 4px 12px rgba(59, 130, 246, 0.25)'
-                                    : '0 2px 8px rgba(0, 0, 0, 0.2)',
-                                border: msg.role === 'user' ? 'none' : '1px solid var(--border)',
-                            }}
+                            className={cn(
+                                "px-4 py-3 leading-relaxed text-sm shadow-md",
+                                msg.role === 'user'
+                                    ? 'bg-primary text-primary-foreground rounded-[1.25rem_1.25rem_0.25rem_1.25rem]'
+                                    : 'bg-card text-card-foreground rounded-[1.25rem_1.25rem_1.25rem_0.25rem] border border-border'
+                            )}
                         >
                             {msg.content}
                         </div>
                         {msg.role === 'user' && (
-                            <div style={{
-                                width: 36,
-                                height: 36,
-                                borderRadius: '12px',
-                                background: 'var(--bg-tertiary)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                flexShrink: 0,
-                                border: '1px solid var(--border)'
-                            }}>
-                                <User size={20} color="var(--text-secondary)" />
+                            <div className="w-9 h-9 rounded-xl bg-secondary flex items-center justify-center shrink-0 border border-border">
+                                <User size={20} className="text-muted-foreground" />
                             </div>
                         )}
                     </div>
                 ))}
                 {isLoading && (
-                    <div className="message-bubble" style={{ display: 'flex', gap: '0.75rem', alignSelf: 'flex-start' }}>
-                        <div style={{
-                            width: 36,
-                            height: 36,
-                            borderRadius: '12px',
-                            background: 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            flexShrink: 0,
-                            boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
-                        }}>
-                            <Bot size={20} color="white" />
+                    <div className="message-bubble flex gap-3 self-start">
+                        <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shrink-0 shadow-lg">
+                            <Bot size={20} className="text-primary-foreground" />
                         </div>
-                        <div style={{
-                            padding: '1rem 1.25rem',
-                            borderRadius: '1.25rem 1.25rem 1.25rem 0.25rem',
-                            background: 'var(--bg-secondary)',
-                            display: 'flex',
-                            gap: '6px',
-                            alignItems: 'center',
-                            border: '1px solid var(--border)'
-                        }}>
-                            <span className="typing-dot" style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent)' }} />
-                            <span className="typing-dot" style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent)' }} />
-                            <span className="typing-dot" style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent)' }} />
+                        <div className="px-5 py-4 rounded-[1.25rem_1.25rem_1.25rem_0.25rem] bg-card flex gap-1.5 items-center border border-border">
+                            <span className="typing-dot w-2 h-2 rounded-full bg-primary" />
+                            <span className="typing-dot w-2 h-2 rounded-full bg-primary" />
+                            <span className="typing-dot w-2 h-2 rounded-full bg-primary" />
                         </div>
                     </div>
                 )}
@@ -149,55 +88,25 @@ const ChatInterface = ({ messages, onSendMessage, isLoading }: ChatInterfaceProp
             </div>
 
             {/* Input Area */}
-            <form onSubmit={handleSubmit} style={{
-                padding: '1rem 1.5rem 1.5rem',
-                borderTop: '1px solid var(--border)',
-                background: 'linear-gradient(to top, var(--bg-primary), transparent)'
-            }}>
-                <div style={{
-                    position: 'relative',
-                    background: 'var(--bg-secondary)',
-                    borderRadius: '1rem',
-                    border: '1px solid var(--border)',
-                    transition: 'all 0.3s ease',
-                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)'
-                }}>
-                    <input
+            <form onSubmit={handleSubmit} className="p-4 pb-6 border-t border-border bg-gradient-to-t from-background to-transparent">
+                <div className="relative bg-card rounded-2xl border border-border shadow-lg">
+                    <Input
                         type="text"
-                        className="input-field"
-                        style={{
-                            width: '100%',
-                            paddingRight: '3.5rem',
-                            background: 'transparent',
-                            border: 'none',
-                            borderRadius: '1rem'
-                        }}
+                        className="w-full pr-14 bg-transparent border-none rounded-2xl h-12 text-base focus-visible:ring-0 focus-visible:ring-offset-0"
                         placeholder="Type a message..."
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         disabled={isLoading}
                     />
-                    <button
+                    <Button
                         type="submit"
-                        style={{
-                            position: 'absolute',
-                            right: '0.5rem',
-                            top: '50%',
-                            transform: 'translateY(-50%)',
-                            background: input.trim() ? 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))' : 'transparent',
-                            border: 'none',
-                            cursor: isLoading || !input.trim() ? 'not-allowed' : 'pointer',
-                            color: input.trim() ? 'white' : 'var(--text-secondary)',
-                            display: 'flex',
-                            padding: '0.5rem',
-                            borderRadius: '0.5rem',
-                            transition: 'all 0.3s ease',
-                            opacity: isLoading ? 0.5 : 1
-                        }}
+                        size="icon"
+                        variant={input.trim() ? 'default' : 'ghost'}
+                        className="absolute right-2 top-1/2 -translate-y-1/2"
                         disabled={isLoading || !input.trim()}
                     >
                         <Send size={20} />
-                    </button>
+                    </Button>
                 </div>
             </form>
         </div>

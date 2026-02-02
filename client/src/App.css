@@ -9,23 +9,23 @@
 
 /* Leaflet map overrides for dark theme */
 .leaflet-container {
-  background: var(--bg-secondary);
+  background: hsl(var(--card));
   font-family: inherit;
 }
 
 .leaflet-popup-content-wrapper {
-  background: var(--bg-secondary);
-  color: var(--text-primary);
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
   border-radius: 0.75rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .leaflet-popup-tip {
-  background: var(--bg-secondary);
+  background: hsl(var(--card));
 }
 
 .leaflet-popup-close-button {
-  color: var(--text-secondary) !important;
+  color: hsl(var(--muted-foreground)) !important;
 }
 
 .leaflet-control-zoom {
@@ -34,21 +34,21 @@
 }
 
 .leaflet-control-zoom a {
-  background: var(--bg-secondary) !important;
-  color: var(--text-primary) !important;
-  border: 1px solid var(--border) !important;
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--card-foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
 }
 
 .leaflet-control-zoom a:hover {
-  background: var(--bg-tertiary) !important;
+  background: hsl(var(--secondary)) !important;
 }
 
 .leaflet-control-attribution {
-  background: rgba(21, 28, 44, 0.8) !important;
-  color: var(--text-secondary) !important;
+  background: hsl(var(--card) / 0.8) !important;
+  color: hsl(var(--muted-foreground)) !important;
   font-size: 0.625rem;
 }
 
 .leaflet-control-attribution a {
-  color: var(--accent) !important;
+  color: hsl(var(--primary)) !important;
 }

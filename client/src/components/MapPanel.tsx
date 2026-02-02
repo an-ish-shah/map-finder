@@ -31,53 +31,20 @@ const MapUpdater = ({ location }: { location: LocationData }) => {
 };
 
 const MapPanel = ({ location }: MapPanelProps) => {
-    const defaultPosition: [number, number] = [51.505, -0.09]; // London
-
     if (!location) {
         return (
-            <div style={{
-                height: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexDirection: 'column',
-                gap: '1rem',
-                color: 'var(--text-secondary)',
-                background: 'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.05) 0%, transparent 70%)'
-            }}>
-                <div style={{
-                    width: 80,
-                    height: 80,
-                    borderRadius: '50%',
-                    background: 'var(--bg-secondary)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    border: '1px solid var(--border)',
-                    position: 'relative'
-                }}>
-                    <Globe size={36} style={{ opacity: 0.5 }} />
-                    <div style={{
-                        position: 'absolute',
-                        bottom: -4,
-                        right: -4,
-                        background: 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))',
-                        borderRadius: '50%',
-                        width: 28,
-                        height: 28,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        boxShadow: '0 2px 8px rgba(59, 130, 246, 0.4)'
-                    }}>
-                        <MapPin size={14} color="white" />
+            <div className="h-full flex items-center justify-center flex-col gap-4 text-muted-foreground bg-gradient-radial from-primary/5 to-transparent">
+                <div className="w-20 h-20 rounded-full bg-secondary flex items-center justify-center border border-border relative">
+                    <Globe size={36} className="opacity-50" />
+                    <div className="absolute -bottom-1 -right-1 bg-primary rounded-full w-7 h-7 flex items-center justify-center shadow-lg">
+                        <MapPin size={14} className="text-primary-foreground" />
                     </div>
                 </div>
-                <div style={{ textAlign: 'center' }}>
-                    <p style={{ margin: 0, fontWeight: 500, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
+                <div className="text-center">
+                    <p className="m-0 font-medium text-foreground mb-1">
                         No location yet
                     </p>
-                    <p style={{ margin: 0, fontSize: '0.875rem', opacity: 0.7 }}>
+                    <p className="m-0 text-sm opacity-70">
                         Ask about a place to see it on the map
                     </p>
                 </div>
@@ -86,7 +53,7 @@ const MapPanel = ({ location }: MapPanelProps) => {
     }
 
     return (
-        <div style={{ height: '100%', width: '100%' }}>
+        <div className="h-full w-full">
             <MapContainer center={[location.lat, location.lng]} zoom={13} style={{ height: '100%', width: '100%' }}>
                 <TileLayer
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
