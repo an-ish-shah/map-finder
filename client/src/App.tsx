@@ -94,8 +94,8 @@ function App() {
   return (
     <div className="h-screen flex flex-col">
       {/* Header */}
-      <div className="px-5 py-3.5 flex items-center justify-between z-10 border-b border-border bg-card/80 backdrop-blur-sm">
-        <div className="flex items-center gap-4">
+      <header className="px-4 py-3 flex items-center justify-between shrink-0 border-b border-border bg-card">
+        <div className="flex items-center gap-3">
           <Button
             onClick={() => {
               setSidebarCollapsed(!sidebarCollapsed);
@@ -103,15 +103,16 @@ function App() {
             }}
             variant="outline"
             size="icon"
+            className="h-9 w-9"
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
-            {sidebarCollapsed ? <PanelLeft size={20} /> : <PanelLeftClose size={20} />}
+            {sidebarCollapsed ? <PanelLeft size={18} /> : <PanelLeftClose size={18} />}
           </Button>
-          <div className="flex items-center gap-2.5">
-            <div className="bg-primary rounded-lg p-1.5 flex shadow-lg">
+          <div className="flex items-center gap-2">
+            <div className="bg-primary rounded-lg p-1.5 flex">
               <Sparkles size={18} className="text-primary-foreground" />
             </div>
-            <h1 className="m-0 text-lg font-semibold bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+            <h1 className="text-lg font-semibold text-foreground">
               MapFinder
             </h1>
           </div>
@@ -119,14 +120,14 @@ function App() {
         <div className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full border border-border">
           v1.0.0
         </div>
-      </div>
+      </header>
 
       {/* Main Content */}
-      <Group orientation="horizontal" className="flex-1">
+      <Group orientation="horizontal" className="flex-1 overflow-hidden">
         {/* Sidebar - fixed width based on collapsed state */}
         <div className={cn(
-          "h-full flex flex-col border-r border-border shrink-0 transition-all duration-200 bg-card/50",
-          sidebarCollapsed ? "w-[60px]" : "w-60"
+          "h-full flex flex-col border-r border-border shrink-0 transition-all duration-200 bg-card/50 overflow-hidden",
+          sidebarCollapsed ? "w-16" : "w-60"
         )}>
           <HistorySidebar
             sessions={sessions}
